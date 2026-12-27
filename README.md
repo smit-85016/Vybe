@@ -1,62 +1,152 @@
-# VYBE
+<div align="center">
 
-**One platform. Every interest. Personalized discovery.**
+# V Y B E
 
-[Try the live demo](https://vybe.dyedosprey512.chatgpt.site/) · [Watch the Riverfront lesson](https://vybe.dyedosprey512.chatgpt.site/#post-bridge) · [Hosting guide](HOSTING.md)
+### Discover. Watch. Read. Discuss.
 
-VYBE brings short videos, photography, articles, discussions, text posts and news together in a single feed. This interactive React and TypeScript demo contains 27 sample posts and an animated V logo. It runs on a static host without an API key, database subscription or login.
+A modern, interactive content discovery and community experience.
 
-## Give it a minute
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Explore%20VYBE-8B5CF6?style=for-the-badge)](https://vybe.dyedosprey512.chatgpt.site)
 
-1. Open **Demo** beside the page title. Choose **Explore the Sabarmati Riverfront** to try the same subject as a video, article and discussion.
-2. Bookmark the video, return to **For You** and open **Tune feed**. Select **Science**, then **Apply changes**. Check the new order and open a post’s menu to see **Why this post?**
-3. Try **Create** to add a post in your browser. Refresh and check **Saved** or your profile. Open **Demo** and choose **Reset demo** for a fresh start.
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Compatible-222222?style=flat-square&logo=github)
+![Backend](https://img.shields.io/badge/Backend-Not%20Required-success?style=flat-square)
 
-## Run the included build
+</div>
 
-Install Node.js 24 and open the folder containing this README in a terminal.
+---
 
-```sh
-npm start
+## About VYBE
+
+**VYBE** brings content discovery and social interaction together in a single web experience. Instead of simply scrolling through content, users can explore a feed, watch videos, engage with posts and participate in discussions.
+
+This repository contains the **standalone public demo**, designed to showcase the product concept and interactive frontend without requiring accounts, API keys or a hosted database.
+
+## Live demo
+
+**[Launch VYBE →](https://vybe.dyedosprey512.chatgpt.site)**
+
+Try exploring the feed, playing a video, liking a post, saving content and joining a discussion. Refresh the page to experience browser-local persistence.
+
+## Features
+
+| Feature | Description |
+| :--- | :--- |
+| Content discovery | Browse a feed populated with sample content. |
+| Interactive ranking | Explore content ordered using demo-local ranking logic. |
+| Video playback | Watch supported video content within the experience. |
+| Community interaction | Engage with posts through comments and likes. |
+| Saved content | Save interesting posts for later. |
+| Local persistence | Store supported interactions in the browser. |
+| Branded loading experience | Animated V logo for a distinctive opening experience. |
+| Static deployment | Run the prebuilt demo without a backend server. |
+
+## Technology stack
+
+| Layer | Technology |
+| :--- | :--- |
+| User interface | React |
+| Application logic | TypeScript |
+| Client-side data | IndexedDB / browser storage |
+| Content | Bundled sample data and media |
+| Hosting | Static hosting, including GitHub Pages |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> UI[React + TypeScript UI]
+    UI --> F[Feed and content discovery]
+    UI --> I[Likes, comments and saves]
+    UI --> V[Media playback]
+    F --> R[Local ranking logic]
+    F --> D[Sample content]
+    I --> S[Browser storage / IndexedDB]
+    V --> M[Demo media]
 ```
 
-Open [the local site](http://127.0.0.1:4173/vybe/). Press Ctrl+C to stop. The included preview uses Node’s built-in libraries. The site also works from the root of the preview server.
+All demo interactions run on the client. There is no shared server-side user database, and changes made in one browser are not synchronized with other users.
 
-## Make changes
+## Getting started
 
-```sh
-npm ci
-npm run build
-npm test
-npm start
+### Option 1 — Use the live demo
+
+Open the [public demo](https://vybe.dyedosprey512.chatgpt.site). No installation or registration is required.
+
+### Option 2 — Run locally
+
+1. Extract `VYBE-GitHub-Demo.zip` or clone your copy of this repository.
+2. Open the project folder in a terminal.
+3. To serve the prebuilt demo, run the following command from the repository root (Python 3 required):
+
+```bash
+python -m http.server 8000 --directory docs
 ```
 
-Run the build and tests again after editing TypeScript or CSS. Refresh the preview after the build. Commit the updated files in `docs/` alongside the source when using GitHub Pages.
+4. Visit [http://localhost:8000](http://localhost:8000).
 
-| Path | Responsibility |
-|---|---|
-| `src/page.tsx`, `src/ui.tsx` | Feed, navigation, sharing, profile and post editor |
-| `src/catalog.ts` | Sample creators, stories, topics and comments |
-| `src/engine.ts` | Text similarity, ranking, recommendations and discovery controls |
-| `src/storage.ts` | Local IndexedDB storage and reset |
-| `src/loading-logo.*`, `docs/vybe-loading.svg` | Animated V and reduced-motion fallback |
-| `docs/` | Ready-to-publish website, including fonts, videos and images |
-| `scripts/`, `tests/` | Build, local preview and automated checks |
+For source development, follow the bundled hosting instructions and the scripts defined in `package.json`, where provided. A Node.js development environment is required for rebuilding the React source, but not for serving the prebuilt demo.
 
-The build writes `docs/vybe.js` and `docs/vybe.css`. Edit the TypeScript and CSS in `src/` instead of editing the generated bundles. HTML, static illustrations, fonts and media live directly in `docs/`. A fresh `dist/` mirror is created for other hosts.
+## Deploy to GitHub Pages
 
-## What runs in the demo
+1. Create a public GitHub repository named `vybe`.
+2. Extract **VYBE-GitHub-Demo.zip** and upload its contents, preserving the `docs/` directory.
+3. Open **Settings → Pages** in your repository.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Choose the `main` branch and `/docs` folder, then click **Save**.
+6. Wait for GitHub Pages to complete deployment.
 
-The ranker builds TF-IDF vectors from titles, tags, topics and excerpts. It considers interests, follows, likes, saves, viewing activity and a recent search topic. The variety setting introduces less familiar topics. Pause history in **Tune feed → Controls** to switch off behaviour-based suggestions. No external AI service or trained ranking model is used.
+For a repository named `vybe` under the author's GitHub account, the expected URL is:
 
-The feed has fictional profiles, sample reactions, curated highlights and dated news cards with NASA source links. Visitors can create and delete local posts, comments and media up to 25 MB per file. Supported formats are JPEG, PNG, WebP, MP4 and WebM, subject to the browser's codec support.
+```text
+https://smit-85016.github.io/vybe/
+```
 
-Posts and files stay in the browser profile that created them. Opening the site on a different domain, device or browser starts a separate demo. Clearing site data can erase changes. If storage is blocked, the demo can run temporarily. Avoid using sensitive files on shared devices. Share links open sample stories. Sharing a local post gives the recipient the demo home link.
+This URL becomes active only after a successful deployment. Use the demo archive rather than the full application source archive for static hosting.
 
-## Publish
+## Demo vs. full application
 
-Use **GitHub Pages → Deploy from a branch → main → /docs**. [HOSTING.md](HOSTING.md) includes the complete setup, optional domain instructions and the requirements for a multi-user deployment.
+| Capability | Public demo | Full application architecture |
+| :--- | :--- | :--- |
+| Content | Sample content | Server-managed content |
+| Authentication | Not required | Authentication infrastructure |
+| Data storage | Browser-local | Cloudflare D1 |
+| Media | Demo media | Cloudflare R2 |
+| Backend | None | Cloudflare Workers |
+| Cross-device synchronization | Not supported | Requires backend integration |
 
-## Credits
+The public demo is a product showcase, not a production social network. Browser data may be lost when site storage is cleared. Do not enter confidential information into demo interactions.
 
-The sample set includes generated illustrations, original audio and short videos. NASA news summaries link to the original reports. Third-party notices are in [the bundled licences](docs/THIRD-PARTY-NOTICES.txt), [DM Sans](docs/fonts/dm-sans-license.txt) and [Space Grotesk](docs/fonts/space-grotesk-license.txt).
+## Future roadmap
+
+Potential enhancements for a production release:
+
+- [ ] Secure user accounts and profiles
+- [ ] Cross-device synchronization
+- [ ] Personalized recommendations
+- [ ] Real-time community interactions
+- [ ] Content reporting and moderation
+- [ ] Scalable media delivery and analytics
+
+These are future directions, not claims about currently available demo features.
+
+## Author
+
+**Smit Shah** — Computer Science & Engineering student and developer.
+
+[![GitHub](https://img.shields.io/badge/GitHub-smit--85016-181717?style=flat-square&logo=github)](https://github.com/smit-85016)
+
+## License and media
+
+No open-source license is asserted by this README. Refer to the repository's license file, if present, for applicable terms. Third-party media and assets remain subject to their respective rights and licenses.
+
+---
+
+<div align="center">
+
+**VYBE — Discover more. Engage differently.**
+
+If you like the concept, consider starring the repository.
+
+</div>
